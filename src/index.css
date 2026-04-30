@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --primary: #FF007A; /* Neon Pink */
+  --primary-glow: rgba(255, 0, 122, 0.6);
+  --secondary: #CCFF00; /* Lime Green */
+  --accent: #00E0FF; /* Cyan */
+  --bg-dark: #000000;
+  --bg-gradient: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 100%);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  background-color: var(--bg-dark);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+}
+
+.mz-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 0px; /* Sharp edges for Y2K/Tech feel */
+  box-shadow: 10px 10px 0px var(--primary);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mz-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 14px 14px 0px var(--secondary);
+}
+
+.btn-mz {
+  background: var(--primary);
+  border: 2px solid #000;
+  color: #000;
+  padding: 16px 32px;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #000;
+  transition: all 0.1s;
+  text-transform: uppercase;
+}
+
+.btn-mz:hover {
+  background: var(--secondary);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+}
+
+.btn-mz:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+.sticker {
+  position: absolute;
+  padding: 4px 12px;
+  background: var(--secondary);
+  color: #000;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  transform: rotate(-5deg);
+  z-index: 5;
+  box-shadow: 2px 2px 0px #000;
+  pointer-events: none;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.acid-gradient {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes scan-move {
+  0% { top: 0%; filter: hue-rotate(0deg); }
+  50% { top: 100%; filter: hue-rotate(180deg); }
+  100% { top: 0%; filter: hue-rotate(360deg); }
+}
+
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  background: var(--secondary);
+  box-shadow: 0 0 30px var(--secondary);
+  z-index: 10;
+  animation: scan-move 2s infinite linear;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border: 3px solid #000;
+}
